@@ -1,0 +1,19 @@
+{
+  "name": "@url-shortener/redirect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker: reads shortcode from KV at the edge and returns a 302 redirect.",
+  "main": "src/worker.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@url-shortener/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0"
+  }
+}

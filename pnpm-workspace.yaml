@@ -1,0 +1,5 @@
+# pnpm workspace config: declares which directories contain packages.
+# `apps/*` holds runnable services, `packages/*` holds shared libraries.
+packages:
+  - "apps/*"
+  - "packages/*"

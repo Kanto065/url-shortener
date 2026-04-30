@@ -1,0 +1,106 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                   URL Shortener Monorepo - Quick Start                       ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ EVERYTHING IS SET UP. You are ready to start local development.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. START LOCAL SERVICES (one command)
+
+  docker-compose up -d
+
+  ⏳ Wait ~10 seconds for health checks to pass:
+
+  docker-compose ps
+  # Output should show:
+  #   NAME    STATUS
+  #   postgres   healthy
+  #   redis      healthy
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. INITIALIZE DATABASE
+
+  DATABASE_URL="postgres://postgres:postgres@localhost:5432/urlshortener" ./db/init.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. START THE WRITE API (Terminal 1)
+
+  pnpm dev:write
+
+  Expected output:
+    [13:45:21.234] INFO: Server listening at 127.0.0.1:3000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+4. START THE EDGE WORKER (Terminal 2)
+
+  pnpm dev:redirect
+
+  Expected output:
+    ⎔ Ready on http://localhost:8787
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5. TEST IT (Terminal 3)
+
+  # Shorten a URL
+  curl -X POST http://localhost:3000/shorten \
+    -H 'content-type: application/json' \
+    -d '{"url":"https://wikipedia.org"}'
+
+  # Response:
+  {
+    "code": "gP8Qqm",
+    "short_url": "http://localhost:3000/gP8Qqm",
+    "long_url": "https://wikipedia.org"
+  }
+
+  # Follow the redirect
+  curl -v http://localhost:8787/gP8Qqm
+  # Should return HTTP 302 with Location: https://wikipedia.org
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION
+
+  README.md      ← Overview + curl example
+  SETUP.md       ← Detailed local setup guide
+  DEV_GUIDE.md   ← Architecture, debugging, performance notes
+  DELIVERY.md    ← Everything that was built + production deployment
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 WHAT YOU HAVE
+
+  apps/write/       Fastify API server
+  apps/redirect/    Cloudflare Worker (edge redirects)
+  packages/shared/  Base62 codec (used by both services)
+  db/               Postgres schema + init script
+  docker-compose.yml    Postgres + Redis for local dev
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 KEY FEATURES
+
+  ✓ ES modules throughout (native, no transpile)
+  ✓ Atomic ID allocation via Redis INCR
+  ✓ Base62 shortcodes (6-7 characters)
+  ✓ Postgres persistence (source of truth)
+  ✓ KV preload for edge reads
+  ✓ 302 redirects (no cache locking)
+  ✓ 60s edge cache on KV reads
+  ✓ Graceful shutdown + health probes
+  ✓ Production-ready error handling
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚨 ISSUES?
+
+  Check DEV_GUIDE.md → Troubleshooting section
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

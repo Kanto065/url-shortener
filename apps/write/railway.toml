@@ -1,0 +1,18 @@
+# Railway service config for the write API.
+#
+# Railway detects this file when the service's "Root Directory" is set to
+# `apps/write`. It runs the build/start commands from the repo root so that
+# pnpm workspaces resolve correctly.
+#
+# Health check hits GET /health (already implemented in src/server.js).
+
+[build]
+builder = "NIXPACKS"
+buildCommand = "corepack enable && pnpm install --frozen-lockfile"
+
+[deploy]
+startCommand = "pnpm --filter @url-shortener/write start"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

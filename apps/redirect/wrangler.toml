@@ -1,0 +1,30 @@
+# Cloudflare Worker config for the edge redirect service.
+#
+# Bindings:
+#   - URL_KV — KV namespace mapping shortcode -> long URL. The write API
+#     populates this; this worker only reads from it.
+#
+# Replace the placeholder IDs before deploying. Get them with:
+#   wrangler kv:namespace create URL_KV
+#   wrangler kv:namespace create URL_KV --preview
+
+name = "url-shortener-redirect"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# KV namespace binding. The `id` is used in production; `preview_id` is used
+# by `wrangler dev` so local runs don't write to your real namespace.
+[[kv_namespaces]]
+binding = "URL_KV"
+id = "14515b7290964e8b9ea54d727c993cd7"
+preview_id = "4108ce0d6a054a9ebac15c78214b006e"
+
+# Public-facing variables. Anything sensitive should be set via
+# `wrangler secret put NAME` instead of being listed here.
+[vars]
+NOT_FOUND_URL = "https://example.com/404"
+
+# Observability — tail logs in the dashboard or via `wrangler tail`.
+[observability]
+enabled = true

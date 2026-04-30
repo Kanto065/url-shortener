@@ -1,0 +1,15 @@
+{
+  "name": "@url-shortener/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared utilities (Base62 encode/decode) used by both the write API and the edge redirect worker.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./base62": "./src/base62.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
