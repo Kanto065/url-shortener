@@ -10,6 +10,7 @@
     "start": "node src/server.js"
   },
   "dependencies": {
+    "@fastify/cors": "^9.0.1",
     "@url-shortener/shared": "workspace:*",
     "fastify": "^4.28.1",
     "ioredis": "^5.4.1",

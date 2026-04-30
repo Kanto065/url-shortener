@@ -11,6 +11,7 @@
 //     redirects without touching this service or the database.
 
 import Fastify from "fastify";
+import cors from "@fastify/cors";
 import Redis from "ioredis";
 import pg from "pg";
 import { encode } from "@url-shortener/shared/base62";
@@ -54,6 +55,18 @@ const fastify = Fastify({
     level: process.env.LOG_LEVEL ?? "info",
     transport: process.env.NODE_ENV === "production" ? undefined : { target: "pino-pretty" },
   },
+});
+
+// CORS: the React frontend (and any future client) calls this API from a
+// different origin. We allow all origins for now; tighten this once the
+// frontend has a stable production URL by setting the ALLOWED_ORIGINS env
+// var to a comma-separated list (e.g. "https://app.example.com,http://localhost:5173").
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(",").map((o) => o.trim())
+  : true; // `true` = reflect the request origin (effectively allow all).
+await fastify.register(cors, {
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "OPTIONS"],
 });
 
 // --- Schema for POST /shorten. Fastify validates+coerces using ajv. ---
