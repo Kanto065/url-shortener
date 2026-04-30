@@ -9,7 +9,7 @@
     "dev:write": "pnpm --filter @url-shortener/write dev",
     "dev:redirect": "pnpm --filter @url-shortener/redirect dev",
     "start:write": "pnpm --filter @url-shortener/write start",
-    "deploy:redirect": "pnpm --filter @url-shortener/redirect deploy",
+    "deploy:redirect": "pnpm --filter @url-shortener/redirect run deploy",
     "build": "pnpm -r build"
   },
   "engines": {

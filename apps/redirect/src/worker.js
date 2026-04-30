@@ -5,6 +5,13 @@
 // hop — Cloudflare runs this in ~300 PoPs, so the round trip is ~one RTT
 // from the client.
 //
+// Native-app handoff: we deliberately do NOT serve a custom-scheme
+// interstitial. iOS Universal Links and Android App Links already route
+// short links into the native app (YouTube, Twitter/X, Spotify, Reddit,
+// etc.) when the app is installed — and they only fire on a *real*
+// 302 / user-tap navigation. A JS-driven interstitial would defeat that
+// path and land users in mobile Safari instead. Trust the OS.
+//
 // Bindings (see wrangler.toml):
 //   env.URL_KV       — KV namespace, code -> long URL
 //   env.NOT_FOUND_URL — where to send unknown codes
