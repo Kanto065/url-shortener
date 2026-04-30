@@ -8,7 +8,7 @@
 #   wrangler kv:namespace create URL_KV
 #   wrangler kv:namespace create URL_KV --preview
 
-name = "url-shortener-redirect"
+name = "to"
 main = "src/worker.js"
 compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
