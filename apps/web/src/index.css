@@ -2,7 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Subtle radial backdrop on the body so sections feel grounded. */
+/* Near-black canvas with a soft vermilion glow at the top of the page —
+   echoes a rising sun behind the hero without dominating it. */
 html,
 body,
 #root {
@@ -10,16 +11,28 @@ body,
 }
 
 body {
-  background-color: #0b1020;
-  background-image: radial-gradient(
-      ellipse 80% 60% at 50% -20%,
-      rgba(99, 102, 241, 0.25),
+  background-color: #0a0a0c;
+  background-image:
+    radial-gradient(
+      ellipse 60% 45% at 50% -10%,
+      rgba(220, 38, 38, 0.18),
       transparent 70%
     ),
     radial-gradient(
-      ellipse 60% 40% at 100% 100%,
-      rgba(56, 189, 248, 0.15),
+      ellipse 50% 30% at 100% 100%,
+      rgba(212, 175, 55, 0.06),
       transparent 70%
     );
   color: #e5e7eb;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Numbered section markers (01, 02, …) styled to match inApp's layout —
+   small, muted, mono-ish. */
+.section-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
 }

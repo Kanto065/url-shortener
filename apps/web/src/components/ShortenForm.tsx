@@ -47,10 +47,10 @@ export default function ShortenForm() {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full">
       <form
         onSubmit={onSubmit}
-        className="flex flex-col sm:flex-row gap-3 p-2 rounded-2xl bg-white/5 border border-white/10 shadow-2xl shadow-brand-500/10 backdrop-blur"
+        className="flex flex-col sm:flex-row gap-3 p-2 rounded-xl bg-ink-900 border border-white/10"
       >
         <input
           type="url"
@@ -59,16 +59,16 @@ export default function ShortenForm() {
           spellCheck={false}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="https://your-very-long-url.example.com/some/path"
-          className="flex-1 px-4 py-3 rounded-xl bg-transparent text-white placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-brand-500/50"
+          placeholder="https://youtube.com/watch?v=…"
+          className="flex-1 px-4 py-3 rounded-lg bg-transparent text-white placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-brand-500/40"
           aria-label="Long URL"
         />
         <button
           type="submit"
           disabled={submitting}
-          className="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:bg-brand-600/50 disabled:cursor-not-allowed text-white font-medium transition shadow-lg shadow-brand-500/30"
+          className="px-5 py-3 rounded-lg bg-brand-600 hover:bg-brand-500 disabled:bg-brand-600/50 disabled:cursor-not-allowed text-white font-medium transition"
         >
-          {submitting ? "Shortening…" : "Shorten"}
+          {submitting ? "Shortening…" : "Convert"}
         </button>
       </form>
 

@@ -1,43 +1,46 @@
-import ShortenForm from "../components/ShortenForm";
-import StatusPill from "../components/StatusPill";
-import FeaturesSection from "../components/FeaturesSection";
-import ServiceInfoSection from "../components/ServiceInfoSection";
+import HeroSection from "../components/HeroSection";
+import TryItSection from "../components/TryItSection";
+import StatsSection from "../components/StatsSection";
+import ArtDivider from "../components/ArtDivider";
+import BioPagesSection from "../components/BioPagesSection";
+import FormsSection from "../components/FormsSection";
+import EverythingSection from "../components/EverythingSection";
+import SupportedAppsSection from "../components/SupportedAppsSection";
+import PricingSection from "../components/PricingSection";
+import CTASection from "../components/CTASection";
 import RoadmapSection from "../components/RoadmapSection";
 
-// Single-page marketing + product entry point. Sections are scroll-targets
-// for the navbar links (#features, #architecture, #roadmap).
+// Pan-Asian art used between sections — both public domain via Wikimedia.
+// Hokusai's Great Wave (Japan) and a Chinese ink-style mountain landscape
+// give the page two distinct visual breaths without needing custom art.
+const WAVE =
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/1280px-The_Great_Wave_off_Kanagawa.jpg";
+const MOUNTAIN =
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Wang_Hui_-_A_Thousand_Peaks_and_Myriad_Ravines.jpg/1280px-Wang_Hui_-_A_Thousand_Peaks_and_Myriad_Ravines.jpg";
+
 export default function Home() {
   return (
     <>
-      <section className="max-w-6xl mx-auto px-6 pt-16 pb-24 text-center">
-        <div className="flex justify-center">
-          <StatusPill />
-        </div>
-        <h1 className="mt-6 text-4xl sm:text-6xl font-bold tracking-tight text-white">
-          Shorten URLs at the{" "}
-          <span className="bg-gradient-to-r from-brand-400 to-cyan-300 bg-clip-text text-transparent">
-            edge
-          </span>
-          .
-        </h1>
-        <p className="mt-5 max-w-2xl mx-auto text-lg text-slate-300 leading-relaxed">
-          A tiny, production URL shortener. Writes go through Fastify and
-          Postgres; reads are served from Cloudflare's global edge. No
-          tracking, no cruft, no dashboards you don't need.
-        </p>
-
-        <div className="mt-10">
-          <ShortenForm />
-        </div>
-
-        <p className="mt-4 text-xs text-slate-500">
-          By shortening a URL you agree to our (forthcoming) terms.
-        </p>
-      </section>
-
-      <FeaturesSection />
-      <ServiceInfoSection />
+      <HeroSection />
+      <TryItSection />
+      <StatsSection />
+      <ArtDivider
+        src={WAVE}
+        alt="The Great Wave off Kanagawa, by Hokusai"
+        caption="波 — The Wave"
+      />
+      <BioPagesSection />
+      <FormsSection />
+      <EverythingSection />
+      <SupportedAppsSection />
+      <ArtDivider
+        src={MOUNTAIN}
+        alt="A Thousand Peaks and Myriad Ravines, by Wang Hui"
+        caption="山水 — Mountains and Water"
+      />
+      <PricingSection />
       <RoadmapSection />
+      <CTASection />
     </>
   );
 }

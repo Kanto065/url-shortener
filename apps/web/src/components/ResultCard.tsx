@@ -18,8 +18,8 @@ export default function ResultCard({ result }: { result: ShortenResponse }) {
   }
 
   return (
-    <div className="mt-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5">
-      <p className="text-xs uppercase tracking-wider text-emerald-300/80 mb-2">
+    <div className="mt-5 rounded-xl border border-brand-500/30 bg-brand-500/5 p-5">
+      <p className="text-xs uppercase tracking-wider text-brand-300 mb-2">
         Short URL ready
       </p>
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
